@@ -1,0 +1,203 @@
+/* ===== BASIC ===== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: black;
+}
+
+#bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.7);
+}
+
+/* Lobby */
+#lobby {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.title {
+    font-size: 3rem;
+    letter-spacing: 12px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.btn {
+    padding: 18px 60px;
+    font-size: 22px;
+    cursor: pointer;
+    background: rgba(236,229,216,0.95);
+    border: 2px solid #d3bc8e;
+    border-radius: 50px;
+    font-weight: bold;
+    color: #333;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    background: #fff;
+    box-shadow: 0 0 40px rgba(211,188,142,0.8);
+}
+
+.hint {
+    margin-top: 20px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* Summon video */
+#summon-container {
+    position: fixed;
+    inset: 0;
+    display: none;
+    background: black;
+    z-index: 5;
+}
+
+#summon-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Flash */
+.white-flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.active-flash {
+    animation: flashAnim 0.6s forwards;
+}
+
+@keyframes flashAnim {
+    0% { opacity: 0 }
+    50% { opacity: 1 }
+    100% { opacity: 0 }
+}
+
+/* Result Screen */
+#result-screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.9);
+    z-index: 6;
+}
+
+/* Reward Card */
+.reward-card {
+    width: 260px;
+    height: 360px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #222, #000);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 30px;
+    transform: scale(0);
+    animation: popIn 0.6s ease forwards;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding-top: 20px;
+}
+
+.reward-card:hover {
+    transform: scale(1.05) rotateX(10deg);
+}
+
+/* Card image */
+.card-image {
+    width: 90%;
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.4));
+    transition: transform 0.3s ease;
+}
+
+.reward-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Stars */
+.stars {
+    font-size: 26px;
+    margin-top: auto;
+    padding-bottom: 15px;
+}
+
+/* Item name */
+.item-name {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* Pop animation */
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== RARITY COLORS ===== */
+.star-1 {
+    border: 3px solid white;
+    box-shadow: 0 0 15px white;
+    color: white;
+}
+
+.star-2 {
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 20px #00ff88;
+    color: #00ff88;
+}
+
+.star-3 {
+    border: 3px solid #3399ff;
+    box-shadow: 0 0 25px #3399ff;
+    color: #3399ff;
+}
+
+.star-4 {
+    border: 3px solid #b44cff;
+    box-shadow: 0 0 35px #b44cff;
+    color: #b44cff;
+}
+
+.star-5 {
+    border: 3px solid #ff3333;
+    box-shadow: 0 0 50px #ff3333;
+    color: #ff3333;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha World</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video id="bg-video" autoplay muted loop playsinline poster="bg.jpg">
+        <source src="bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- Sounds -->
+    <audio id="s1" src="star1.mp3"></audio>
+    <audio id="s2" src="star2.mp3"></audio>
+    <audio id="s3" src="star3.mp3"></audio>
+    <audio id="s4" src="star4.mp3"></audio>
+    <audio id="s5" src="star5.mp3"></audio>
+
+    <!-- Lobby -->
+    <div id="lobby">
+        <h1 class="title">Lucky Draw</h1>
+        <button class="btn" onclick="playGacha()">1X Summon</button>
+        <p class="hint">Tap to Start</p>
+    </div>
+
+    <!-- Summon Video -->
+    <div id="summon-container">
+        <video id="summon-video" playsinline>
+            <source src="myspin.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Flash -->
+    <div id="flash" class="white-flash"></div>
+
+    <!-- Result Screen -->
+    <div id="result-screen">
+        <div id="reward-card" class="reward-card">
+            <div class="card-image">
+                <img id="item-img" src="images/item1.png" alt="Reward">
+            </div>
+            <div class="item-name">MYSTERY ITEM</div>
+            <div id="stars" class="stars bottom-stars"></div>
+        </div>
+        <button class="btn" onclick="location.reload()">RETRY</button>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
